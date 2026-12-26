@@ -1,20 +1,17 @@
 
-console.log('script loaded');
-const display = document.querySelector('input');
-const button = document.querySelectorAll('button');
+const input = document.querySelector('input');
+const searchBtn = document.querySelector('#search-btn');
+searchBtn.addEventListener('click', () => {
+const apiKey = "2f31469cf9c94ea2b96977bfb347f6d3";
+const city = input.value;
+const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}`
 
-button.forEach ((button)=> {
-  button.addEventListener('click', () => {
-    if (button.textContent === 'C') {
-      display.value = '';
-    } else if (button.textContent === '=') {
-      try {
-        display.value = eval(display.value);
-      } catch {
-        display.value = 'Error';
-      }
-    } else {
-      display.value += button.textContent;
-    }
-  });
+fetch(url)
+  .then(response => response.json())
+  .then(data => {  
+    console.log(data);
+document.getElementById('weather-display').innerHTML = `Temperature: ${data.main.temp-273.15}°C`;});
+
+console.log(city);
 });
+
