@@ -1,17 +1,21 @@
+const desc   =document.getElementById('desc');
+const amount =document.getElementById('amount');
+const addbtn =document.getElementById('add-btn');
+const  resetbtn=document.getElementById('reset');
+addbtn.addEventListener('click',()=>{
+    const description =desc.value
+    const val =amount.value
+    const  li = document.createElement('li');
+    li.innerText=description+'-'+val;
+    total+=Number(val);
+    console.log(total);
+    document.getElementById('total').innerText='Total:' +total
+    document.body.appendChild(li);
 
-const input = document.querySelector('input');
-const searchBtn = document.querySelector('#search-btn');
-searchBtn.addEventListener('click', () => {
-const apiKey = "2f31469cf9c94ea2b96977bfb347f6d3";
-const city = input.value;
-const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}`
+})
+resetbtn.addEventListener('click',()=>{
+    desc.value="";
+    amount.value="";
+})
 
-fetch(url)
-  .then(response => response.json())
-  .then(data => {  
-    console.log(data);
-document.getElementById('weather-display').innerHTML = `Temperature: ${data.main.temp-273.15}°C`;});
-
-console.log(city);
-});
-
+let total=0;
