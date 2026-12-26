@@ -1,48 +1,25 @@
-body{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
+.weather-app{
     padding: 20px;
-    background-color:purple;
-
+    display: inline-block;
+    margin: 0 auto;
+    border-radius: 15px;
+    background-color: bisque;
 }
-h1{
-    color: white;
-}
-
-#desc{
+.weather-app input{
     padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
+    width: 50%;
+    box-sizing: border-box;
+    margin-top: 10px;
+
 
 }
-
-
-#amount{
+#search-btn{
     padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-}
-#add-btn{
-    padding: 10px 20px;
+    width: 50%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    background-color: aquamarine;
     cursor: pointer;
-    
+    border:none ;
 
-
-}
-#reset{
-      margin-top: 10px;
-     padding: 10px 20px;
-    cursor: pointer;
-}
-
-li{
-    color: white;
-
-}
-#total{
-    color: white;
 }
